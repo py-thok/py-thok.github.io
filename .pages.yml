@@ -1,0 +1,56 @@
+media:
+  input: public/pic
+  output: /pic
+
+content:
+  - name: blog
+    label: 博客文章
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, publishDate, draft, pin]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        type: string
+        label: 标题
+        required: true
+        pattern: '^.{1,60}$'
+      - name: description
+        type: text
+        label: 摘要
+        required: true
+        description: 最多 160 字
+      - name: publishDate
+        type: date
+        label: 发布日期
+        required: true
+      - name: updatedDate
+        type: date
+        label: 更新日期
+      - name: tags
+        type: string
+        label: 标签
+        list: true
+      - name: language
+        type: string
+        label: 语言
+        description: 如 Chinese / English，可留空
+      - name: draft
+        type: boolean
+        label: 草稿
+        default: false
+      - name: pin
+        type: boolean
+        label: 置顶
+        default: false
+      - name: comment
+        type: boolean
+        label: 允许评论
+        default: true
+      - name: body
+        type: rich-text
+        label: 正文
