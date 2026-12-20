@@ -24,7 +24,7 @@ import config from './src/site.config.ts'
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  site: 'https://pythok.icu',
+  site: 'https://pythok.win',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
   // base: '/astro-pure/',
@@ -38,7 +38,7 @@ export default defineConfig({
   },
 
   // [Adapter]
-  // Static output for GitHub Pages (pythok.icu)
+  // Static output for GitHub Pages (pythok.win)
   // https://docs.astro.build/en/guides/deploy/github/
 
   // [Assets]

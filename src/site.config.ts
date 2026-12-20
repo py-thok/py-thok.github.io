@@ -80,8 +80,8 @@ export const integ: IntegrationUserConfig = {
     applyTip: [
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://pythok.icu/' },
-      { name: 'Avatar', val: 'https://pythok.icu/favicon/favicon.ico' }
+      { name: 'Link', val: 'https://pythok.win/' },
+      { name: 'Avatar', val: 'https://pythok.win/favicon/favicon.ico' }
     ],
     cacheAvatar: false
   },
