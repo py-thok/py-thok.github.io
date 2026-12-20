@@ -1,0 +1,47 @@
+---
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<div class:list={['flex flex-col gap-y-8', className]}>
+  <section lang='en' class='flex flex-col gap-y-4'>
+    <p class='my-0'>
+      I am an undergraduate student majoring in Information Security at BUPT. You can call me
+      <strong>PYthok</strong> (<code>/ˈpaɪθɒk/</code> or <code>/ˈpaɪθoʊk/</code>).
+    </p>
+    <p class='my-0'>
+      Previously focused on cryptography, especially CTF Jeopardy, lattice-based cryptography, and secure
+      multi-party computation (MPC).<br />
+      Member of BUPT Dubhe.<br />
+      Currently researching Agentic RL, AI4S, diffusion models, and other topics people care about at RUC
+      DataLab.<br />
+      If you like <a
+        href='https://bgm.tv/character/31319'
+        target='_blank'
+        rel='noopener noreferrer'
+        class='underline underline-offset-2'>Natsume Shizuku</a
+      >, we're already good friends!
+    </p>
+    <p class='my-0'>
+      Keep studying hard, keep creating, welcome to connect, and welcome to subscribe via
+      <a href='/rss.xml' class='underline underline-offset-2'>RSS</a>.
+    </p>
+  </section>
+
+  <section lang='zh-CN' class='flex flex-col gap-y-4'>
+    <p class='my-0'>
+      我是一名来自北京邮电大学的信息安全专业本科生，你可以叫我 <strong>PYthok</strong>（<code>/ˈpaɪθɒk/</code> 或
+      <code>/ˈpaɪθoʊk/</code>）。
+    </p>
+    <p class='my-0'>
+      之前主要专注于密码学，尤其是 CTF 解题赛、格密码与安全多方计算。<br />
+      目前在 RUC DataLab 研究 Agentic RL、AI4S、扩散模型等大家关心的话题。
+    </p>
+    <p class='my-0'>
+      努力学习，努力创作，欢迎交流，欢迎使用 <a href='/rss.xml' class='underline underline-offset-2'>RSS</a> 订阅本博客。
+    </p>
+  </section>
+</div>
