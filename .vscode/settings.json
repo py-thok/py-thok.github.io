@@ -1,0 +1,8 @@
+{
+  "pasteImage.path": "${projectRoot}/public/pic",
+  "pasteImage.basePath": "${projectRoot}/public",
+  "pasteImage.prefix": "/",
+  "pasteImage.defaultName": "Y-MM-DD-HH-mm-ss",
+  "pasteImage.forceUnixStyleSeparator": true,
+  "pasteImage.showFilePathConfirmInputBox": true
+}
