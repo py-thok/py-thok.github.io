@@ -53,8 +53,13 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
   return String(file)
 }
 
+// Posts that should not appear in the RSS feed (slug = markdown filename without extension)
+const RSS_EXCLUDED_POSTS = new Set(['碳基小模型蒸馏大模型之经典强化学习'])
+
 const GET = async (context: AstroGlobal) => {
-  const allPostsByDate = sortMDByDate(await getBlogCollection()) as CollectionEntry<'blog'>[]
+  const allPostsByDate = (
+    sortMDByDate(await getBlogCollection()) as CollectionEntry<'blog'>[]
+  ).filter((post) => !RSS_EXCLUDED_POSTS.has(post.id))
   const siteUrl = context.site ?? new URL(import.meta.env.SITE)
 
   return rss({
