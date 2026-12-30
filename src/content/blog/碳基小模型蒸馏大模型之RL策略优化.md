@@ -31,7 +31,7 @@ J(\theta) = \sum_{\tau} P(\tau \mid \theta) \left(\sum_{t=0}^{\infty} \gamma^t r
 $$
 
 $$
-P(\tau \mid \theta) = \underbrace{\rho_0(s_0)} \prod_{t=0}^{\infty} \underbrace{\pi_\theta(a_t \mid s_t)} \cdot \underbrace{P(s_{t+1} \mid s_t, a_t)}
+P(\tau \mid \theta) = {\rho_0(s_0)} \prod_{t=0}^{\infty} {\pi_\theta(a_t \mid s_t)} \cdot {P(s_{t+1} \mid s_t, a_t)}
 $$
 
 $$
