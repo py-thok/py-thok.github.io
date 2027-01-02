@@ -81,7 +81,7 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 
   function replaceKatexWithTex(fragment: DocumentFragment): DocumentFragment {
     for (const katex of fragment.querySelectorAll('.katex')) {
-      if (!katex.isConnected) continue
+      if (!fragment.contains(katex)) continue
       const annotation = katex.querySelector(
         '.katex-mathml annotation[encoding="application/x-tex"]'
       )
