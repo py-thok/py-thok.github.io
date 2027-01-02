@@ -72,3 +72,76 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 </PageLayout>
 
 {config.integ.mediumZoom.enable && <MediumZoom />}
+
+<script>
+  function closestKatex(node: Node): Element | null {
+    const element = node instanceof Element ? node : node.parentElement
+    return element?.closest('.katex-display') ?? element?.closest('.katex') ?? null
+  }
+
+  function replaceKatexWithTex(fragment: DocumentFragment): DocumentFragment {
+    for (const katex of fragment.querySelectorAll('.katex')) {
+      if (!katex.isConnected) continue
+      const annotation = katex.querySelector(
+        '.katex-mathml annotation[encoding="application/x-tex"]'
+      )
+      const tex = annotation?.textContent?.trim()
+      if (!tex) continue
+
+      const displayWrapper = katex.closest('.katex-display')
+      const isDisplay =
+        displayWrapper !== null ||
+        katex.querySelector('.katex-mathml math[display="block"]') !== null
+      const target = displayWrapper ?? katex
+      const formatted = isDisplay
+        ? tex.includes('\n')
+          ? `$$\n${tex}\n$$`
+          : `$$${tex}$$`
+        : `$${tex}$`
+
+      target.replaceWith(document.createTextNode(formatted))
+    }
+
+    return fragment
+  }
+
+  const listenerKey = '__katexCopyTexBound__'
+  if (!(listenerKey in document)) {
+    Object.defineProperty(document, listenerKey, { value: true })
+    document.addEventListener('copy', (event: ClipboardEvent) => {
+      const selection = window.getSelection()
+      if (
+        !selection ||
+        selection.isCollapsed ||
+        selection.rangeCount === 0 ||
+        !event.clipboardData
+      ) {
+        return
+      }
+
+      const range = selection.getRangeAt(0).cloneRange()
+      const startKatex = closestKatex(range.startContainer)
+      if (startKatex) {
+        range.setStartBefore(startKatex)
+      }
+      const endKatex = closestKatex(range.endContainer)
+      if (endKatex) {
+        range.setEndAfter(endKatex)
+      }
+
+      const fragment = range.cloneContents()
+      if (!fragment.querySelector('.katex-mathml')) {
+        return
+      }
+
+      replaceKatexWithTex(fragment)
+
+      const container = document.createElement('div')
+      container.appendChild(fragment.cloneNode(true))
+
+      event.clipboardData.setData('text/html', container.innerHTML)
+      event.clipboardData.setData('text/plain', fragment.textContent ?? '')
+      event.preventDefault()
+    })
+  }
+</script>
